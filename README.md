@@ -68,6 +68,30 @@ Egern 规则集暂不包含上游的「英国 IP 且 UDP 目标端口为 500 或
 
 这条主配置规则与 Egern 规则集要指向同一英国策略。规则集中的 IP-CIDR 使用 `no_resolve: true`；上面的 GeoIP 条件按上游规则不加 `no_resolve`。
 
+## embymv.cc 按端口分流
+
+`embymv.cc` 只有 8096 端口走代理，其余端口直连。根目录 `emby-proxy.yaml`、`loon/emby-proxy.list`、`surge/emby-proxy.list` 使用逻辑规则表达：
+
+```yaml
+- AND,((DOMAIN-SUFFIX,embymv.cc),(DST-PORT,8096))
+```
+
+Loon/Surge 对应 `DEST-PORT`；Loon 需 3.1.7 或以上版本。`emby-direct.yaml` 仍保留整条 `DOMAIN-SUFFIX,embymv.cc` 承接其他端口。
+
+客户端主配置里，`emby-proxy` 规则集必须排在 `emby-direct` 之前，否则 8096 会先被直连规则命中。
+
+`egern/emby-proxy.yaml` 不包含此条件：Egern 规则集内所有条件为「或」关系，`and_set` 无可验证语法。需要在 Egern 主配置 `rules` 中补充，并放在该域名的直连规则之前：
+
+```yaml
+- and:
+    match:
+    - domain_suffix:
+        match: embymv.cc
+    - dest_port:
+        match: "8096"
+    policy: Emby代理
+```
+
 ## 维护约定
 
 - 新增或更新根目录 Clash/Mihomo `.yaml` 规则时，必须同步更新 `egern/` 下的对应文件。
