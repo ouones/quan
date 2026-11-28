@@ -11,4 +11,5 @@ DOMAIN-SUFFIX,emby.cf.rochub.xyz
 DOMAIN-SUFFIX,genshen.mihoyo.bbroot.com
 DOMAIN-SUFFIX,114514.fuckme.pushgoodcloud.com
 DOMAIN-SUFFIX,gy.fxtbjmqslr.cn
-DOMAIN-SUFFIX,embymv.cc
+# embymv.cc 除 8096 外直连（8096 由 emby-proxy 代理）
+AND,((DOMAIN-SUFFIX,embymv.cc),(NOT,((DEST-PORT,8096))))

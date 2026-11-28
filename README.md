@@ -70,17 +70,21 @@ Egern 规则集暂不包含上游的「英国 IP 且 UDP 目标端口为 500 或
 
 ## embymv.cc 按端口分流
 
-`embymv.cc` 只有 8096 端口走代理，其余端口直连。根目录 `emby-proxy.yaml`、`loon/emby-proxy.list`、`surge/emby-proxy.list` 使用逻辑规则表达：
+`embymv.cc` 只有 8096 端口走代理，其余端口直连。两侧规则都带端口条件，因此与规则集引用顺序无关：
 
 ```yaml
+# emby-proxy.yaml
 - AND,((DOMAIN-SUFFIX,embymv.cc),(DST-PORT,8096))
+
+# emby-direct.yaml
+- AND,((DOMAIN-SUFFIX,embymv.cc),(NOT,((DST-PORT,8096))))
 ```
 
-Loon/Surge 对应 `DEST-PORT`；Loon 需 3.1.7 或以上版本。`emby-direct.yaml` 仍保留整条 `DOMAIN-SUFFIX,embymv.cc` 承接其他端口。
+Loon/Surge 对应 `DEST-PORT`；Loon 需 3.1.7 或以上版本。
 
-客户端主配置里，`emby-proxy` 规则集必须排在 `emby-direct` 之前，否则 8096 会先被直连规则命中。
+直连侧不能写成裸 `DOMAIN-SUFFIX,embymv.cc`：那会匹配所有端口，一旦该规则集排在前面，8096 就轮不到代理规则。
 
-`egern/emby-proxy.yaml` 不包含此条件：Egern 规则集内所有条件为「或」关系，`and_set` 无可验证语法。需要在 Egern 主配置 `rules` 中补充，并放在该域名的直连规则之前：
+`egern/emby-proxy.yaml` 与 `egern/emby-direct.yaml` 不包含端口条件：Egern 规则集内所有条件为「或」关系，`and_set` 无可验证语法。需要在 Egern 主配置 `rules` 中按上面两条依次补充：
 
 ```yaml
 - and:
@@ -90,6 +94,15 @@ Loon/Surge 对应 `DEST-PORT`；Loon 需 3.1.7 或以上版本。`emby-direct.ya
     - dest_port:
         match: "8096"
     policy: Emby代理
+- and:
+    match:
+    - domain_suffix:
+        match: embymv.cc
+    - not:
+        match:
+        - dest_port:
+            match: "8096"
+    policy: DIRECT
 ```
 
 ## 维护约定
