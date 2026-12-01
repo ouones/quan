@@ -1,0 +1,34 @@
+# Meta AI / Muse 分流规则
+# 来源：MetaCubeX/meta-rules-dat geosite meta、VPSDance/ai-proxy-rules meta-ai
+payload:
+  # Muse / Meta AI 核心
+  - DOMAIN-SUFFIX,muse.ai
+  - DOMAIN-SUFFIX,meta.ai
+  - DOMAIN-SUFFIX,meta.com
+  - DOMAIN-SUFFIX,metaaivm.com
+  - DOMAIN-SUFFIX,metaaiusercontent.com
+  - DOMAIN-SUFFIX,atmeta.com
+  - DOMAIN-SUFFIX,llama.com
+  - DOMAIN-SUFFIX,llamameta.net
+
+  # 账号登录与静态资源（Muse 登录走 Facebook 账号体系）
+  - DOMAIN-SUFFIX,facebook.com
+  - DOMAIN-SUFFIX,facebook.net
+  - DOMAIN-SUFFIX,fbcdn.net
+  - DOMAIN-SUFFIX,fbsbx.com
+  - DOMAIN-SUFFIX,fb.com
+  - DOMAIN-SUFFIX,fb.me
+
+  # 可选：在 WhatsApp / Instagram / Messenger 内使用 Muse 时取消注释
+  # - DOMAIN-SUFFIX,instagram.com
+  # - DOMAIN-SUFFIX,cdninstagram.com
+  # - DOMAIN-SUFFIX,ig.me
+  # - DOMAIN-SUFFIX,threads.net
+  # - DOMAIN-SUFFIX,threads.com
+  # - DOMAIN-SUFFIX,whatsapp.com
+  # - DOMAIN-SUFFIX,whatsapp.net
+  # - DOMAIN-SUFFIX,messenger.com
+  # - DOMAIN-SUFFIX,msngr.com
+  # - DOMAIN-SUFFIX,fbmessenger.com
+  # - DOMAIN-SUFFIX,m.me
+  # - DOMAIN-SUFFIX,wa.me

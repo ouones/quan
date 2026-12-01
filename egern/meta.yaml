@@ -1,0 +1,33 @@
+# Meta AI / Muse 分流规则
+domain_suffix_set:
+# Muse / Meta AI 核心
+- muse.ai
+- meta.ai
+- meta.com
+- metaaivm.com
+- metaaiusercontent.com
+- atmeta.com
+- llama.com
+- llamameta.net
+
+# 账号登录与静态资源（Muse 登录走 Facebook 账号体系）
+- facebook.com
+- facebook.net
+- fbcdn.net
+- fbsbx.com
+- fb.com
+- fb.me
+
+# 可选：在 WhatsApp / Instagram / Messenger 内使用 Muse 时取消注释
+# - instagram.com
+# - cdninstagram.com
+# - ig.me
+# - threads.net
+# - threads.com
+# - whatsapp.com
+# - whatsapp.net
+# - messenger.com
+# - msngr.com
+# - fbmessenger.com
+# - m.me
+# - wa.me

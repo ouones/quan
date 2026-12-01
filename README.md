@@ -18,6 +18,7 @@ payload:
 - `crypto.yaml`：加密货币相关服务分流规则，例如 Bybit、Binance 及相关域名/IP。
 - `krak.yaml`：Krak / Kraken 支付 App 代理分流规则（Kraken 旗下金融 App）。
 - `copilot.yaml`：Microsoft Copilot 及其相关服务的代理分流规则。
+- `meta.yaml`：Meta AI / Muse 的代理分流规则。Muse 登录走 Facebook 账号体系，因此包含 facebook.com 等基础域名；WhatsApp / Instagram / Messenger 相关域名默认注释，需要时再启用。
 - `module-redirect.yaml`：Egern 模块跳转配置，用于将部分插件/模块安装链接改写为 Egern 导入链接。
 
 ## egern 目录
@@ -47,6 +48,7 @@ dest_port_set:
 - `egern/emby-proxy.yaml`：对应 Emby 代理线路规则。
 - `egern/krak.yaml`：对应 Krak/Kraken 代理分流规则。
 - `egern/copilot.yaml`：对应 Microsoft Copilot 代理分流规则。
+- `egern/meta.yaml`：对应 Meta AI / Muse 代理分流规则。
 
 ## 英国 Wi-Fi Calling
 
