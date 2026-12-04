@@ -12,8 +12,6 @@ domain_suffix_set:
 - right.com.cn
 - termius.com
 - netcup.com
-domain_set:
-- greencloudvps.com
 domain_keyword_set:
 - vmiss
 ip_cidr_set:

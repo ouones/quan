@@ -12,6 +12,5 @@ DOMAIN-SUFFIX,egernlincense.com
 DOMAIN-SUFFIX,right.com.cn
 IP-CIDR,100.66.1.0/24,no-resolve
 DOMAIN-SUFFIX,termius.com
-DOMAIN,greencloudvps.com
 DOMAIN-SUFFIX,netcup.com
 DOMAIN-KEYWORD,vmiss
