@@ -22,3 +22,6 @@ domain_suffix_set:
 - ltx.niubi.us.kg
 # 月饼临时域名
 - 876645.xyz
+
+domain_keyword_set:
+- proxyz

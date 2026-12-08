@@ -15,6 +15,7 @@ payload:
   - DOMAIN-SUFFIX,bb.emby.edu.kg
   - DOMAIN-SUFFIX,emby.kingemby.com
   - DOMAIN-SUFFIX,ltx.niubi.us.kg
+  - DOMAIN-KEYWORD,proxyz
   - DOMAIN,emby.my
   - DOMAIN,a.emby.my
   # 月饼推流地址
