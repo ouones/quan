@@ -1,0 +1,46 @@
+# 来源: loon/crypto.list（四端同步基准）
+# Quantumult X 规则集。QX 规则必须带策略，此处兜底 proxy；
+# 在 [filter_remote] 引用时用 force-policy 指定实际策略组，会覆盖此处兜底值。
+# 与 Loon 的差异: QX 的 ip-cidr 无 no-resolve，IP 规则会参与本地 DNS 解析判断。
+
+host-keyword, bybit, proxy
+host-keyword, binance, proxy
+host-suffix, byabcd.com, proxy
+host-suffix, bynbc.com, proxy
+host, bybit-exchange.github.io, proxy
+host, app-measurement.com, proxy
+host-suffix, ffbbbdc6d3c353211fe2ba39c9f744cd.com, proxy
+host-suffix, ffe390afd658c19dcbf707e0597b846d.de, proxy
+host-suffix, amazon.com, proxy
+host-suffix, amazonaws.com, proxy
+host-suffix, bybit.biz, proxy
+host-suffix, bybit.com, proxy
+host-suffix, bycsi.com, proxy
+host-suffix, bytick.com, proxy
+host-suffix, byapis.com, proxy
+host-suffix, bycbe.com, proxy
+host-suffix, bymj.io, proxy
+host-suffix, byabcde.com, proxy
+host-suffix, byapps.net, proxy
+host-suffix, byd3c3.com, proxy
+host-suffix, bybdc6.com, proxy
+host-suffix, appsflyer.com, proxy
+host-suffix, appsflayer.com, proxy
+host-suffix, binance.cloud, proxy
+host-suffix, binance.com, proxy
+host-suffix, binance.me, proxy
+host-suffix, binancecnt.com, proxy
+host-suffix, binancefuture.com, proxy
+host-suffix, bnappzh.co, proxy
+host-suffix, bnbstatic.com, proxy
+host-suffix, bnbzh.ac, proxy
+host-suffix, bntrace.com, proxy
+host-suffix, saasexch.cc, proxy
+host-suffix, saasexch.com, proxy
+ip-cidr, 13.32.121.6/32, proxy
+ip-cidr, 43.133.238.145/32, proxy
+ip-cidr, 13.33.187.108/32, proxy
+ip-cidr, 150.109.230.182/32, proxy
+ip-cidr, 142.251.215.234/32, proxy
+ip-cidr, 43.133.241.84/32, proxy
+ip-cidr, 3.160.150.37/32, proxy

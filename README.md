@@ -50,6 +50,38 @@ dest_port_set:
 - `egern/copilot.yaml`：对应 Microsoft Copilot 代理分流规则。
 - `egern/meta.yaml`：对应 Meta AI / Muse 代理分流规则。
 
+其他客户端目录：`loon/` 为 Loon 规则集，`surge/` 为 Surge 规则集，这两端不写策略，由订阅或 `RULE-SET` 指定；`quantumultx/` 为 Quantumult X 规则集，必须自带策略，详见下文。
+
+## quantumultx 目录
+
+`quantumultx/` 目录存放给 Quantumult X 使用的远程分流规则集，与 `loon/`、`surge/` 同名同源。
+
+QX 规则固定为 `类型, 内容, 策略` 三段式，必须带策略，因此文件内写入兜底策略：直连类规则集写 `direct`，其余写 `proxy`。实际使用时在 `[filter_remote]` 引用并用 `force-policy` 指向自己的策略组，会覆盖兜底值：
+
+```ini
+[filter_remote]
+https://raw.githubusercontent.com/<user>/quan/main/quantumultx/emby-proxy.list, tag=Emby代理, force-policy=Emby代理, update-interval=86400, enabled=true
+```
+
+格式对照：
+
+```text
+host-suffix, example.com, proxy
+host, example.com, proxy
+host-keyword, example, proxy
+ip-cidr, 100.66.1.0/24, direct
+```
+
+当前文件与 `loon/` 一一对应：`bybit`、`copilot`、`crypto`、`direct`、`emby-bypass-japan`、`emby-direct`、`emby-proxy`、`krak`、`meta`、`proxy`、`wificalling-uk`。
+
+与 Loon 的已知差异（QX 能力所限，不能等价表达）：
+
+- 无端口规则：`emby-proxy` 中 embymv.cc 仅 8096 端口走代理的规则在 QX 中无法实现，该域名在 QX 下需整体归入单一策略；`emby-direct` 中原本注释的「非 8096 端口直连」也保持注释状态。
+- 无组合逻辑规则：`wificalling-uk` 中「英国 IP + UDP + 目标端口 500/4500」的组合条件无法表达，该条已注释。
+- `ip-cidr` 无 `no-resolve`：QX 的 IP 规则会参与本地 DNS 解析判断，不会像 Loon/Surge 那样强行跳过解析。
+
+以上差异均以注释形式保留在各文件内，不静默丢弃。
+
 ## 英国 Wi-Fi Calling
 
 `wificalling-uk.yaml`、`egern/wificalling-uk.yaml`、`loon/wificalling-uk.list` 和 `surge/wificalling-uk.list` 转换自 [LOWERTOP/Shadowrocket-First](https://github.com/LOWERTOP/Shadowrocket-First) 的 WiFiCallingUK 规则。使用时将规则集指向支持 UDP 转发的英国节点；Clash/Mihomo 使用 `classical` 格式，Loon 的逻辑规则需要 3.1.7 或更高版本。上游规则只适用于部分英国 SIM 卡。

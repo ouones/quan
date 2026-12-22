@@ -1,0 +1,31 @@
+# 来源: loon/copilot.list（四端同步基准）
+# Quantumult X 规则集。QX 规则必须带策略，此处兜底 proxy；
+# 在 [filter_remote] 引用时用 force-policy 指定实际策略组，会覆盖此处兜底值。
+# 与 Loon 的差异: QX 的 ip-cidr 无 no-resolve，IP 规则会参与本地 DNS 解析判断。
+
+# Microsoft Copilot 分流规则
+# 基础域名集来源：Accademia/Additional_Rule_For_Clash
+# Microsoft 365 Copilot 关键端点
+host, admin.microsoft.com, proxy
+host, substrate.office.com, proxy
+host, m365.cloud.microsoft, proxy
+# 消费版 Copilot（Web）
+host, copilot.microsoft.com, proxy
+host, edge.microsoft.com, proxy
+# Designer 及相关基础功能
+host-suffix, ecs.office.com, proxy
+host-suffix, designer.microsoft.com, proxy
+host-suffix, designerapp.osi.office.net, proxy
+host-suffix, designerapp.officeapps.live.com, proxy
+# Bing 基础功能
+host, www.bing.com, proxy
+host, sydney.bing.com, proxy
+host, edgeservices.bing.com, proxy
+host, www.bingapis.com, proxy
+# 事件、更新及静态资源
+host-suffix, events.data.microsoft.com, proxy
+host-suffix, prod.do.dsp.mp.microsoft.com, proxy
+host, access-point.cloudmessaging.edge.microsoft.com, proxy
+host, browser.pipe.aria.microsoft.com, proxy
+host, functional.events.data.microsoft.com, proxy
+host, studiostaticassetsprod.azureedge.net, proxy

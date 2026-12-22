@@ -1,0 +1,24 @@
+# 来源: loon/wificalling-uk.list（四端同步基准）
+# Quantumult X 规则集。QX 规则必须带策略，此处兜底 proxy；
+# 在 [filter_remote] 引用时用 force-policy 指定实际策略组，会覆盖此处兜底值。
+# 与 Loon 的差异: QX 的 ip-cidr 无 no-resolve，IP 规则会参与本地 DNS 解析判断。
+
+# 上游: LOWERTOP/Shadowrocket-First
+# 来源: https://raw.githubusercontent.com/LOWERTOP/Shadowrocket-First/main/WiFiCallingUK.list
+# 英国 SIM Wi-Fi Calling；策略请选择支持 UDP 的英国节点。
+host-suffix, gspe1-ssl.ls.apple.com, proxy
+# [QX 无法表达·已注释] AND,((GEOIP,GB),(PROTOCOL,UDP),(OR,((DEST-PORT,500),(DEST-PORT,4500))))
+host-suffix, entsrv-uk.vodafone.com, proxy
+host-suffix, vuk-gto.prod.ondemandconnectivity.com, proxy
+host-suffix, epdg.epc.mnc015.mcc234.pub.3gppnetwork.org, proxy
+host-suffix, ss.epdg.epc.mnc015.mcc234.pub.3gppnetwork.org, proxy
+host-suffix, ss.epdg.epc.geo.mnc015.mcc234.pub.3gppnetwork.org, proxy
+host-keyword, mcc234, proxy
+ip-cidr, 88.82.0.0/19, proxy
+ip-cidr, 148.252.160.0/19, proxy
+ip-cidr, 46.68.0.0/17, proxy
+host-suffix, giffgaff.com, proxy
+ip-cidr, 87.194.0.0/16, proxy
+host, vfgb.idemia.io, proxy
+host-suffix, ee.co.uk, proxy
+ip-cidr, 31.94.0.0/16, proxy

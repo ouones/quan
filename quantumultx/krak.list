@@ -1,0 +1,18 @@
+# 来源: loon/krak.list（四端同步基准）
+# Quantumult X 规则集。QX 规则必须带策略，此处兜底 proxy；
+# 在 [filter_remote] 引用时用 force-policy 指定实际策略组，会覆盖此处兜底值。
+# 与 Loon 的差异: QX 的 ip-cidr 无 no-resolve，IP 规则会参与本地 DNS 解析判断。
+
+# Krak / Kraken — Kraken 旗下全能支付 App 分流规则
+# 主站点 & API 域名，走代理
+host-keyword, krak, proxy
+host-suffix, krak.app, proxy
+host-suffix, kraken.com, proxy
+host-suffix, api.kraken.com, proxy
+host-suffix, auth.kraken.com, proxy
+host-suffix, content.kraken.com, proxy
+host-suffix, futures.kraken.com, proxy
+host-suffix, kraken.community, proxy
+host-suffix, krakenassets.com, proxy
+# 合作发卡机构
+host-suffix, monavate.com, proxy

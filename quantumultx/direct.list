@@ -1,0 +1,19 @@
+# 来源: loon/direct.list（四端同步基准）
+# Quantumult X 规则集。QX 规则必须带策略，此处兜底 direct；
+# 在 [filter_remote] 引用时用 force-policy 指定实际策略组，会覆盖此处兜底值。
+# 与 Loon 的差异: QX 的 ip-cidr 无 no-resolve，IP 规则会参与本地 DNS 解析判断。
+
+# 其他分流 直连
+ip-cidr, 100.66.1.0/24, direct
+host-suffix, spaceship.com, direct
+host-suffix, test.777865.xyz, direct
+host-suffix, nezha.istand.cc, direct
+host-suffix, api.liiii.de, direct
+host-suffix, cpa.liiii.de, direct
+host-suffix, gy.fxtbjmqslr.cn, direct
+host-suffix, tyemby.klplay.top, direct
+host-suffix, egernlincense.com, direct
+host-suffix, right.com.cn, direct
+host-suffix, termius.com, direct
+host-suffix, netcup.com, direct
+host-keyword, vmiss, direct

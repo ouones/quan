@@ -1,0 +1,32 @@
+# 来源: loon/emby-proxy.list（四端同步基准）
+# Quantumult X 规则集。QX 规则必须带策略，此处兜底 proxy；
+# 在 [filter_remote] 引用时用 force-policy 指定实际策略组，会覆盖此处兜底值。
+# 与 Loon 的差异: QX 的 ip-cidr 无 no-resolve，IP 规则会参与本地 DNS 解析判断。
+
+# 用于自用emby代理分流
+host-suffix, embymv.link, proxy
+host-suffix, emos.best, proxy
+host-suffix, emby-npo.hohai.eu.org, proxy
+host-suffix, hohai.eu.org, proxy
+host-suffix, emby.bangumi.ca, proxy
+host-suffix, emby.rochub.xyz, proxy
+host-suffix, lite.cn2gias.uk, proxy
+host-suffix, link00.okemby.org, proxy
+host-suffix, emby.ichinosekotomi.com, proxy
+host-suffix, a.mooguu.top, proxy
+host-suffix, nay.007.us.kg, proxy
+host-suffix, emoss.eeew.eu.org, proxy
+host-suffix, bb.emby.edu.kg, proxy
+host-suffix, emby.kingemby.com, proxy
+host-suffix, ltx.niubi.us.kg, proxy
+host-suffix, g6a2cl2qhjve6fatcapkbjer.xiaola.de, proxy
+host-suffix, au.vban.xyz, proxy
+host-keyword, proxyz, proxy
+host, emby.my, proxy
+host, a.emby.my, proxy
+# 月饼推流地址
+host, speedtest-babybus.apple-cdn.net, proxy
+# 月饼临时域名
+host-suffix, 876645.xyz, proxy
+# embymv.cc 仅 8096 端口走代理，其余端口由 emby-direct 直连（逻辑规则需 Loon 3.1.7+）
+# [QX 无法表达·已注释] AND,((DOMAIN-SUFFIX,embymv.cc),(DEST-PORT,8096))

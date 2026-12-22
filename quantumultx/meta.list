@@ -1,0 +1,34 @@
+# 来源: loon/meta.list（四端同步基准）
+# Quantumult X 规则集。QX 规则必须带策略，此处兜底 proxy；
+# 在 [filter_remote] 引用时用 force-policy 指定实际策略组，会覆盖此处兜底值。
+# 与 Loon 的差异: QX 的 ip-cidr 无 no-resolve，IP 规则会参与本地 DNS 解析判断。
+
+# Converted from egern/meta.yaml
+# Meta AI / Muse 分流规则
+host-suffix, muse.ai, proxy
+host-suffix, meta.ai, proxy
+host-suffix, meta.com, proxy
+host-suffix, metaaivm.com, proxy
+host-suffix, metaaiusercontent.com, proxy
+host-suffix, atmeta.com, proxy
+host-suffix, llama.com, proxy
+host-suffix, llamameta.net, proxy
+host-suffix, facebook.com, proxy
+host-suffix, facebook.net, proxy
+host-suffix, fbcdn.net, proxy
+host-suffix, fbsbx.com, proxy
+host-suffix, fb.com, proxy
+host-suffix, fb.me, proxy
+# 可选：在 WhatsApp / Instagram / Messenger 内使用 Muse 时取消注释
+# host-suffix, instagram.com, proxy
+# host-suffix, cdninstagram.com, proxy
+# host-suffix, ig.me, proxy
+# host-suffix, threads.net, proxy
+# host-suffix, threads.com, proxy
+# host-suffix, whatsapp.com, proxy
+# host-suffix, whatsapp.net, proxy
+# host-suffix, messenger.com, proxy
+# host-suffix, msngr.com, proxy
+# host-suffix, fbmessenger.com, proxy
+# host-suffix, m.me, proxy
+# host-suffix, wa.me, proxy

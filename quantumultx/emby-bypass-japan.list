@@ -1,0 +1,15 @@
+# 来源: loon/emby-bypass-japan.list（四端同步基准）
+# Quantumult X 规则集。QX 规则必须带策略，此处兜底 proxy；
+# 在 [filter_remote] 引用时用 force-policy 指定实际策略组，会覆盖此处兜底值。
+# 与 Loon 的差异: QX 的 ip-cidr 无 no-resolve，IP 规则会参与本地 DNS 解析判断。
+
+# 用于自用emby绕日分流
+host-suffix, emby.younoyes.com, proxy
+host-suffix, test.28.al, proxy
+host-suffix, digimon.ink, proxy
+host-suffix, yvle.de, proxy
+host-suffix, freestream.startspoint.com, proxy
+host-suffix, us.aemby.de, proxy
+host-suffix, cf.sfcj.org, proxy
+host-suffix, media.emby.pro, proxy
+host-suffix, imetyou.top, proxy

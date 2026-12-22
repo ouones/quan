@@ -1,0 +1,22 @@
+# 来源: loon/emby-direct.list（四端同步基准）
+# Quantumult X 规则集。QX 规则必须带策略，此处兜底 direct；
+# 在 [filter_remote] 引用时用 force-policy 指定实际策略组，会覆盖此处兜底值。
+# 与 Loon 的差异: QX 的 ip-cidr 无 no-resolve，IP 规则会参与本地 DNS 解析判断。
+
+# 用于自用安必分流 direct
+host-suffix, emby.777865.xyz, direct
+host-suffix, fandai.777865.xyz, direct
+# emos
+host-suffix, emos.wangjunqiang.indevs.in, direct
+host-suffix, emos.ujmb.dpdns.org, direct
+host-suffix, emos.dolby.dpdns.org, direct
+host-suffix, emos.liuer.indevs.in, direct
+host-suffix, emos.cyclince.de, direct
+# rocc
+host-suffix, emby.cf.rochub.xyz, direct
+# hello
+host-suffix, genshen.mihoyo.bbroot.com, direct
+host-suffix, 114514.fuckme.pushgoodcloud.com, direct
+host-suffix, gy.fxtbjmqslr.cn, direct
+# 临时注释，用于验证 8096 端口规则是否单独生效
+# [原本即注释·QX 无组合规则] AND,((DOMAIN-SUFFIX,embymv.cc),(NOT,((DEST-PORT,8096))))
