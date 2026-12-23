@@ -20,9 +20,5 @@ payload:
   - DOMAIN-KEYWORD,proxyz
   - DOMAIN,emby.my
   - DOMAIN,a.emby.my
-  # 月饼推流地址
-  - DOMAIN,speedtest-babybus.apple-cdn.net
-  # 月饼临时域名
-  - DOMAIN-SUFFIX,876645.xyz
   # embymv.cc 仅 8096 端口走代理，其余端口由 emby-direct 直连
   - AND,((DOMAIN-SUFFIX,embymv.cc),(DST-PORT,8096))

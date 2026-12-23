@@ -1,8 +1,6 @@
 domain_set:
 - emby.my
 - a.emby.my
-# 月饼推流地址
-- speedtest-babybus.apple-cdn.net
 
 domain_suffix_set:
 - embymv.link
@@ -22,8 +20,6 @@ domain_suffix_set:
 - ltx.niubi.us.kg
 - g6a2cl2qhjve6fatcapkbjer.xiaola.de
 - au.vban.xyz
-# 月饼临时域名
-- 876645.xyz
 
 domain_keyword_set:
 - proxyz
