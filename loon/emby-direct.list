@@ -10,5 +10,4 @@ DOMAIN-SUFFIX,emos.liuer.indevs.in
 DOMAIN-SUFFIX,emos.cyclince.de
 # hello
 DOMAIN-SUFFIX,gy.fxtbjmqslr.cn
-# 临时注释，用于验证 8096 端口规则是否单独生效
-# AND,((DOMAIN-SUFFIX,embymv.cc),(NOT,((DEST-PORT,8096))))
+DOMAIN-SUFFIX,embymv.cc

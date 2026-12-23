@@ -76,7 +76,6 @@ ip-cidr, 100.66.1.0/24, direct
 
 与 Loon 的已知差异（QX 能力所限，不能等价表达）：
 
-- 无端口规则：`emby-proxy` 中 embymv.cc 仅 8096 端口走代理的规则在 QX 中无法实现，该域名在 QX 下需整体归入单一策略；`emby-direct` 中原本注释的「非 8096 端口直连」也保持注释状态。
 - 无组合逻辑规则：`wificalling-uk` 中「英国 IP + UDP + 目标端口 500/4500」的组合条件无法表达，该条已注释。
 - `ip-cidr` 无 `no-resolve`：QX 的 IP 规则会参与本地 DNS 解析判断，不会像 Loon/Surge 那样强行跳过解析。
 
@@ -101,43 +100,6 @@ Egern 规则集暂不包含上游的「英国 IP 且 UDP 目标端口为 500 或
 ```
 
 这条主配置规则与 Egern 规则集要指向同一英国策略。规则集中的 IP-CIDR 使用 `no_resolve: true`；上面的 GeoIP 条件按上游规则不加 `no_resolve`。
-
-## embymv.cc 按端口分流
-
-`embymv.cc` 只有 8096 端口走代理，其余端口直连。两侧规则都带端口条件，因此与规则集引用顺序无关：
-
-```yaml
-# emby-proxy.yaml
-- AND,((DOMAIN-SUFFIX,embymv.cc),(DST-PORT,8096))
-
-# emby-direct.yaml
-- AND,((DOMAIN-SUFFIX,embymv.cc),(NOT,((DST-PORT,8096))))
-```
-
-Loon/Surge 对应 `DEST-PORT`；Loon 需 3.1.7 或以上版本。
-
-直连侧不能写成裸 `DOMAIN-SUFFIX,embymv.cc`：那会匹配所有端口，一旦该规则集排在前面，8096 就轮不到代理规则。
-
-`egern/emby-proxy.yaml` 与 `egern/emby-direct.yaml` 不包含端口条件：Egern 规则集内所有条件为「或」关系，`and_set` 无可验证语法。需要在 Egern 主配置 `rules` 中按上面两条依次补充：
-
-```yaml
-- and:
-    match:
-    - domain_suffix:
-        match: embymv.cc
-    - dest_port:
-        match: "8096"
-    policy: Emby代理
-- and:
-    match:
-    - domain_suffix:
-        match: embymv.cc
-    - not:
-        match:
-        - dest_port:
-            match: "8096"
-    policy: DIRECT
-```
 
 ## 维护约定
 

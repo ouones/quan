@@ -14,5 +14,4 @@ host-suffix, emos.liuer.indevs.in, direct
 host-suffix, emos.cyclince.de, direct
 # hello
 host-suffix, gy.fxtbjmqslr.cn, direct
-# 临时注释，用于验证 8096 端口规则是否单独生效
-# [原本即注释·QX 无组合规则] AND,((DOMAIN-SUFFIX,embymv.cc),(NOT,((DEST-PORT,8096))))
+host-suffix, embymv.cc, direct

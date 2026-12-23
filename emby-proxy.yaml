@@ -20,5 +20,3 @@ payload:
   - DOMAIN-KEYWORD,proxyz
   - DOMAIN,emby.my
   - DOMAIN,a.emby.my
-  # embymv.cc 仅 8096 端口走代理，其余端口由 emby-direct 直连
-  - AND,((DOMAIN-SUFFIX,embymv.cc),(DST-PORT,8096))

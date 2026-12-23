@@ -24,5 +24,3 @@ host-suffix, au.vban.xyz, proxy
 host-keyword, proxyz, proxy
 host, emby.my, proxy
 host, a.emby.my, proxy
-# embymv.cc 仅 8096 端口走代理，其余端口由 emby-direct 直连（逻辑规则需 Loon 3.1.7+）
-# [QX 无法表达·已注释] AND,((DOMAIN-SUFFIX,embymv.cc),(DEST-PORT,8096))
