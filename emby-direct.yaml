@@ -9,12 +9,7 @@ payload:
   - DOMAIN-SUFFIX,emos.liuer.indevs.in
   - DOMAIN-SUFFIX,emos.cyclince.de
 
-  # rocc
-  - DOMAIN-SUFFIX,emby.cf.rochub.xyz
-
   # hello
-  - DOMAIN-SUFFIX,genshen.mihoyo.bbroot.com
-  - DOMAIN-SUFFIX,114514.fuckme.pushgoodcloud.com
   - DOMAIN-SUFFIX,gy.fxtbjmqslr.cn
   # 临时注释，用于验证 8096 端口规则是否单独生效
   # - AND,((DOMAIN-SUFFIX,embymv.cc),(NOT,((DST-PORT,8096))))
